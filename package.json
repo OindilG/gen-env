@@ -1,0 +1,21 @@
+{
+  "name": "@OindilG/gen-env",
+  "module": "index.ts",
+  "main":"dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "type": "module",
+  "scripts": {
+    "build:tsc": "bunx tsc"
+  },
+  "publishConfig": {
+    "access" :"public"
+  },
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
