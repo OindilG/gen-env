@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { mkdir } from "node:fs";
-import { CONSUMER_ENV_DIRECTORY_PATH, CONSUMER_PROJECT_ROOT } from "../constants/path.constants";
+import { CONSUMER_ENV_DIRECTORY_PATH } from "../constants/path.constants";
 import { statSync } from "node:fs";
 /**
  * `CREATOR`
