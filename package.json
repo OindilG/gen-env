@@ -1,6 +1,6 @@
 {
   "name": "@oindilg/gen-env",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "Generate typed env files from .env",
   "type": "module",
   "main": "dist/index.js",
