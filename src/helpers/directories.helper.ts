@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
-import { mkdir } from "node:fs";
 import { CONSUMER_ENV_DIRECTORY_CREATION_PATH } from "../constants/path.constants.js";
 import { statSync } from "node:fs";
+import { mkdirSync } from "node:fs";
 /**
  * `CREATOR`
  * function to create directory
@@ -10,9 +10,7 @@ import { statSync } from "node:fs";
 
 export function createConsumerEnvTypesDirectory(filePath: string) {
   try {
-    mkdir(filePath, { recursive: true }, (err) => {
-      if (err) throw err.message;
-    });
+    mkdirSync(filePath, { recursive: true });
   } catch (error: unknown) {
     if (error instanceof Error) throw error.message;
   }

@@ -20,9 +20,12 @@ export function checkConsumerRuntime(cwd: string): ConsumerRuntime {
     // "packageManager": "bun@1.2.3" (corepack field)
     if (pkg.packageManager?.startsWith("bun")) return "bun";
     // scripts that invoke bun
-    Object.values(pkg.scripts ?? {}).some(
-      (s) => typeof s === "string" && s.includes("bun "),
-    );
+    if (
+      Object.values(pkg.scripts ?? {}).some(
+        (s) => typeof s === "string" && s.includes("bun "),
+      )
+    )
+      return "bun";
   }
 
   // 3. Fallback

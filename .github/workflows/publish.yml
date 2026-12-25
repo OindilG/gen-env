@@ -18,6 +18,8 @@ jobs:
 
       - run: bun run build
 
+      - run: npm version patch --no-git-tag-version --no-commit
+      
       - run: bun publish
         env:
           NPM_CONFIG_TOKEN: ${{ secrets.NPM_TOKEN }}
