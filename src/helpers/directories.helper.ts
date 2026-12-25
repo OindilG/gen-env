@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { mkdir } from "node:fs";
-import { CONSUMER_ENV_DIRECTORY_PATH } from "../constants/path.constants";
+import { CONSUMER_ENV_DIRECTORY_CREATION_PATH } from "../constants/path.constants";
 import { statSync } from "node:fs";
 /**
  * `CREATOR`
@@ -11,37 +11,41 @@ import { statSync } from "node:fs";
 export function createConsumerEnvTypesDirectory(filePath: string) {
   try {
     mkdir(filePath, { recursive: true }, (err) => {
-      if (err) throw err.message
+      if (err) throw err.message;
     });
   } catch (error: unknown) {
     if (error instanceof Error) throw error.message;
   }
 }
 
-
 /**
  * function to check if /env directory exists or not
  * @returns { directoryExists: boolean, err?: string }
  */
 
-export function consumerEnvDirectoryExists(): { directoryExists: boolean, err?: string } {
+export function consumerEnvDirectoryExists(): {
+  directoryExists: boolean;
+  err?: string;
+} {
   try {
-    if (!(existsSync(CONSUMER_ENV_DIRECTORY_PATH) && statSync(CONSUMER_ENV_DIRECTORY_PATH).isDirectory())) {
+    if (!(
+      existsSync(CONSUMER_ENV_DIRECTORY_CREATION_PATH) &&
+      statSync(CONSUMER_ENV_DIRECTORY_CREATION_PATH).isDirectory()
+    )) {
       return {
         directoryExists: false,
-        err: "/env directory does not exist or is not a directory"
-      }
+        err: "/env directory does not exist or is not a directory",
+      };
     }
-  }
-  catch (err) {
+  } catch (err) {
     console.error(err);
     return {
       directoryExists: false,
-      err: "Error finding /env directory"
-    }
+      err: "Error finding /env directory",
+    };
   }
 
   return {
-    directoryExists: true
-  }
+    directoryExists: true,
+  };
 }

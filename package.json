@@ -1,17 +1,22 @@
 {
-  "name": "@OindilG/gen-env",
-  "module": "index.ts",
-  "main":"dist/index.js",
-  "types": "dist/index.d.ts",
-  "files": ["dist"],
+  "name": "@oindilg/gen-env",
+  "version": "0.0.1",
+  "description": "Generate typed env files from .env",
   "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "gen-env": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
-    "build:tsc": "bunx tsc"
+    "build": "bunx tsc"
   },
   "publishConfig": {
-    "access" :"public"
+    "access": "public"
   },
-  "private": true,
   "devDependencies": {
     "@types/bun": "latest"
   },
