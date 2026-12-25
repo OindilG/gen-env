@@ -1,5 +1,6 @@
 import {
   CONSUMER_ENV_DIRECTORY_CREATION_PATH,
+  CONSUMER_ENV_TYPES_DIRECTORY_CREATION_PATH,
   CONSUMER_ENV_TYPES_FILE_CREATION_PATH,
   CONSUMER_PROJECT_ROOT,
 } from "./constants/path.constants.js";
@@ -22,9 +23,7 @@ export function main(): void {
 
   const { directoryExists } = consumerEnvDirectoryExists();
   if (!directoryExists) {
-    createConsumerEnvTypesDirectory(
-      `${CONSUMER_ENV_DIRECTORY_CREATION_PATH}/types`,
-    );
+    createConsumerEnvTypesDirectory(CONSUMER_ENV_TYPES_DIRECTORY_CREATION_PATH);
     // create the types for .env file
     const types = createTypesBasedOnEnv(
       checkConsumerRuntime(CONSUMER_PROJECT_ROOT),
