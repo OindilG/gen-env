@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
-import { CONSUMER_ENV_FILE_PATH } from "../constants/path.constants";
-import type { ConsumerRuntime } from "../types/runtime.types";
+import { CONSUMER_ENV_FILE_PATH } from "../constants/path.constants.js";
+import type { ConsumerRuntime } from "../types/runtime.types.js";
 import { readFileSync } from "node:fs";
 import { writeFileSync } from "node:fs";
 /**
