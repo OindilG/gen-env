@@ -11,7 +11,7 @@ Generate TypeScript environment variable declarations (`env/types/env.d.ts`) fro
 
 ## Requirements
 
-- **TypeScript** `^5` (`peerDependency`)
+- **TypeScript** `^7`
 - A `.env` file in the project root where the command is run
 
 ## Installation
