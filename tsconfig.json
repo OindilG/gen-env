@@ -5,9 +5,11 @@
     "module": "NodeNext", // ← was "Preserve"
     "moduleResolution": "NodeNext", // ← was "bundler"
     "moduleDetection": "force",
-    "outDir": "dist",
     "declaration": true,
+    "rootDir": "./src",
+    "outDir": "./dist",
     "declarationDir": "dist",
+    "types": ["bun"],
 
     // Remove these (bundler-specific):
     // "jsx": "react-jsx",          // ← remove (you don't use JSX)
